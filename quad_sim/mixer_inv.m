@@ -6,15 +6,12 @@ function [w, Omega] = mixer_inv(U, P)
     c = U(3)/(2*P.cT*P.l);
     d = U(4)/(4*P.cQ);
 
-    w2 = [a - c - d;
-          a + b + d;
-          a + c - d;
-          a - b + d];
+    w2 = [a-c-d; a+b+d; a+c-d; a-b+d];
 
     if any(w2 < 0)
         error('mixer_inv: commandes U irrealisables (omega^2 negatif).');
     end
 
     w = sqrt(w2);                          % rad/s
-    Omega = w(1) - w(2) + w(3) - w(4);     % rad/s
+    Omega = w(1)-w(2)+w(3)-w(4);     % rad/s
 end

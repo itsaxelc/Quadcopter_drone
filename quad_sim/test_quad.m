@@ -3,14 +3,11 @@ clear; clc;
 
 P = params();
 H = P.m*P.g;
-m0 = 0.01;                           % petit moment, N.m
+m0 = 0.01;    % petit moment, N.m
 opts = odeset('RelTol',1e-8, 'AbsTol',1e-10);
 
 noms = {'Stationnaire', 'Montee', 'Roulis', 'Tangage', 'Lacet'};
-U = [H, 1.1*H, H,  H,  H;
-     0, 0,     m0, 0,  0;
-     0, 0,     0,  m0, 0;
-     0, 0,     0,  0,  m0];
+U = [H, 1.1*H, H,  H,  H; 0, 0,     m0, 0,  0; 0, 0,     0,  m0, 0; 0, 0,     0,  0,  m0];
 
 for k = 1:5
     f = @(t,x) quad_dyn(t, x, U(:,k), 0, P);

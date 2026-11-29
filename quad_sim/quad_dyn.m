@@ -31,8 +31,6 @@ function dx = quad_dyn(~, x, U, Omega, P)
     dx(7:9) = R * [u; v; w];
 
     % --- 4. Angles d'Euler : matrice T (singuliere a theta = +/-90 deg) ---
-    T = [1, sphi*tan(theta), cphi*tan(theta);
-         0, cphi, -sphi;
-         0, sphi/cth, cphi/cth];
+    T = [1, sphi*tan(theta), cphi*tan(theta); 0, cphi, -sphi; 0, sphi/cth, cphi/cth];
     dx(10:12) = T * [p; q; r];
 end
