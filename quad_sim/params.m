@@ -1,6 +1,6 @@
 function P = params()
-% Parametres du drone (unites SI).
-% Valeurs provisoires issues de la littérature.
+% Parametres du drone (unites SI)
+% Valeurs issues de la littérature
 % Ces valeurs seront remplacées bientôt par celles de la CAO de mon Catia
     P.g = 9.81;             % m/s^2
     P.m = 0.952;            % kg

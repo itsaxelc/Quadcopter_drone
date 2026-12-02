@@ -1,14 +1,17 @@
 function S = sim_att(reffun, distfun, Tf, P, G)
 % Boucle fermee : PID a la periode Ts, plant integre par ode45.
-% reffun(t)  -> consigne d'angles [phi; theta; psi] (rad)
+% reffun(t) -> consigne d'angles [phi; theta; psi] (rad)
 % distfun(t) -> moments perturbateurs [Mx; My; Mz] (N.m)
+% Tf : durée totale de la simulation, en secondes.
+% P = paramètres physiques du drone
+% G = paramètres du contrôleur (Gains et configuration de commande)
     Ts = G.Ts;
-    N  = round(Tf/Ts);
-    S.t   = (0:N)*Ts;
-    S.x   = zeros(12, N+1);
+    N = round(Tf/Ts);           % N:nombre d’itérations de la simulation
+    S.t = (0:N)*Ts;
+    S.x = zeros(12, N+1);
     S.ref = zeros(3, N+1);
-    S.U   = zeros(4, N+1);
-    S.w   = zeros(4, N+1);
+    S.U = zeros(4, N+1);
+    S.w = zeros(4, N+1);
 
     x  = zeros(12,1);
     ei = zeros(3,1);
